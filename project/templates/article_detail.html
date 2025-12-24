@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article>
+    <h1>{{ article.title }}</h1>
+    <div class="text-muted mb-3">
+        Автор: {{ article.author.username }} | 
+        Создано: {{ article.created_at|date:"d.m.Y H:i" }} |
+        Обновлено: {{ article.updated_at|date:"d.m.Y H:i" }}
+    </div>
+    
+    <div class="article-content mb-4">
+        {{ article.content|linebreaks }}
+    </div>
+    
+    {% if user == article.author %}
+        <div class="d-flex gap-2">
+            <a href="{% url 'article_edit' article.pk %}" class="btn btn-primary">Редактировать</a>
+            <a href="{% url 'article_delete' article.pk %}" class="btn btn-danger">Удалить</a>
+        </div>
+    {% endif %}
+    
+    <a href="{% url 'home' %}" class="btn btn-link mt-3">← Назад к списку статей</a>
+</article>
+{% endblock %}
